@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teams: mute red badges during meetings
 // @namespace    chris
-// @version      2026.12.7
+// @version      2026.12.8
 // @description  While a Teams call/meeting is active, show "zZZ" instead of notification badges and grey out their icons.
 // @match        https://teams.microsoft.com/*
 // @match        https://teams.cloud.microsoft/*
@@ -9,6 +9,7 @@
 // @run-at       document-idle
 // @updateURL    https://raw.githubusercontent.com/christoph-teichmeister/teams-meeting-zzz/main/teams-meeting-zzz.user.js
 // @downloadURL  https://raw.githubusercontent.com/christoph-teichmeister/teams-meeting-zzz/main/teams-meeting-zzz.user.js
+// @icon         https://raw.githubusercontent.com/christoph-teichmeister/teams-meeting-zzz/main/icon.png
 // @grant        GM_addStyle
 // ==/UserScript==
 
