@@ -1,6 +1,6 @@
 # Teams meeting zZZ
 
-Tampermonkey userscript for the Teams web app. While a call or meeting is active, red notification badges turn into a grey "zZZ" pill, the icon underneath fades to grey, and everything fades back when the meeting ends.
+Tampermonkey userscript for the Teams web app. While a call or meeting is active, all icons in the left app rail (badges included) fade to grey, and fade back when the meeting ends.
 
 ## Install
 
@@ -11,5 +11,5 @@ Tampermonkey then updates it from the same URL. Versions are CalVer `YYYY.MM.V` 
 ## How it works
 
 - Meeting = a hang-up button exists in the DOM (`IN_MEETING` selectors at the top of the script).
-- Badge selectors are guesses (`.fui-CounterBadge`, `*badge*`); presence dots are excluded. If Teams renames things, adjust the selector lists.
+- Rail selectors (`RAIL`) are guesses (`app-bar`); adjust if Teams renames them.
 - The script polls once per second; one `querySelector` costs microseconds.
