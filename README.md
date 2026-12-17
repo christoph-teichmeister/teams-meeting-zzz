@@ -1,6 +1,6 @@
 # Teams meeting zZZ
 
-Tampermonkey userscript for the Teams web app. While a call or meeting is active, all icons in the left app rail (badges included) fade to grey and a small "zZZ" pill shows why; it all fades back when the meeting ends.
+Tampermonkey userscript for the Teams web app. While a call or meeting is active, all icons in the left app rail fade to grey, count badges are hidden, and a small "zZZ" pill shows why; it all fades back when the meeting ends.
 
 ## Install
 

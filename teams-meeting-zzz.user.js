@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Teams: mute red badges during meetings
 // @namespace    chris
-// @version      2026.12.10
+// @version      2026.12.11
 // @description  While a Teams call/meeting is active, grey out all icons in the left app rail.
 // @match        https://teams.microsoft.com/*
 // @match        https://teams.cloud.microsoft/*
@@ -31,7 +31,12 @@
     '[data-tid="app-bar"]',
     '#app-bar',
   ].join(',');
+  // Badges (counts) are hidden in meetings. Guesses; presence dots are left alone.
+  const BADGES = RAIL.split(',').flatMap((r) =>
+    ['.fui-CounterBadge', '[data-tid*="badge" i]', '[class*="badge" i]']
+      .map((b) => 'html.tm-in-meeting ' + r + ' ' + b + ':not([class*="presence" i]):not([data-tid*="presence" i])'));
   GM_addStyle(`
+    ${BADGES.join(',')} { visibility: hidden !important; }
     ${RAIL} { transition: opacity .6s, filter .6s; }
     ${RAIL.split(',').map((s) => 'html.tm-in-meeting ' + s).join(',')} { opacity: .5 !important; filter: grayscale(1) !important; }
     html.tm-in-meeting::after {
